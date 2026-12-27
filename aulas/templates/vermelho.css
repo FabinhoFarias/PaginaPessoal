@@ -1,0 +1,388 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap");
+
+:root {
+  --topic-red: #ff0000;
+  --ink: #000;
+  --muted: #000;
+  --line: #ddd;
+  --paper: #fff;
+  --surface: #fff;
+  --r-background-color: #fff;
+  --r-main-color: #000;
+  --r-heading-color: #000;
+  --r-link-color: #000;
+  --r-link-color-dark: #000;
+  --r-link-color-hover: #333;
+  --r-selection-background-color: #ddd;
+  --r-selection-color: #000;
+}
+
+.reveal {
+  --r-controls-color: #000;
+
+  background: #fff;
+  color: var(--ink);
+  font-family: "DM Sans", Inter, sans-serif;
+  font-size: 29px;
+}
+
+.reveal-viewport {
+  background: #fff;
+}
+
+.reveal .slides section {
+  text-align: left !important;
+  color: var(--ink);
+}
+
+.reveal h1,
+.reveal h2,
+.reveal h3 {
+  font-family: "DM Sans", Inter, sans-serif;
+  text-transform: none;
+}
+
+.reveal h1 {
+  color: var(--topic-red);
+}
+
+.reveal h2 {
+  position: relative;
+  margin-bottom: 0.58em;
+  padding-bottom: 0.28em;
+  border-bottom: 2px solid var(--line);
+  color: var(--topic-red);
+  font-size: 1.42em;
+  font-weight: 800;
+  letter-spacing: -0.035em;
+}
+
+.reveal h2::after {
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 68px;
+  height: 4px;
+  background: var(--topic-red);
+  content: "";
+}
+
+.reveal h3 {
+  margin-bottom: 0.35em;
+  color: var(--ink);
+  font-size: 1em;
+  font-weight: 700;
+}
+
+.reveal p {
+  margin-bottom: 0.65em;
+  line-height: 1.4;
+}
+
+.reveal strong {
+  color: var(--ink);
+  font-weight: 800;
+}
+
+.reveal li {
+  margin-bottom: 0.36em;
+  line-height: 1.38;
+}
+
+.reveal li::marker {
+  color: var(--ink);
+}
+
+.reveal .title-slide {
+  display: flex !important;
+  flex-direction: column;
+  justify-content: center;
+  padding: 1.6em 2.1em;
+}
+
+.reveal .title-kicker {
+  margin: 0 0 0.9em;
+  color: var(--ink);
+  font-size: 0.62em;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.reveal .title-slide h1 {
+  max-width: 900px;
+  margin: 0 0 0.32em;
+  color: var(--topic-red);
+  font-size: 2.25em;
+  font-weight: 800;
+  letter-spacing: -0.055em;
+  line-height: 1.06;
+}
+
+.reveal .title-rule {
+  width: 108px;
+  height: 6px;
+  margin: 0.4em 0 1.2em;
+  background: var(--topic-red);
+}
+
+.reveal .title-slide .subtitle {
+  max-width: 780px;
+  color: var(--ink);
+  font-size: 1.05em;
+  font-weight: 400;
+}
+
+.reveal .title-meta {
+  margin-top: 1.4em;
+  padding-top: 0.8em;
+  border-top: 1px solid var(--line);
+  color: var(--ink);
+  font-size: 0.66em;
+  letter-spacing: 0.04em;
+}
+
+.reveal .section-divider {
+  display: flex !important;
+  flex-direction: column;
+  justify-content: center;
+  padding: 1.6em;
+}
+
+.reveal .section-divider h2 {
+  border-bottom: 0;
+  color: var(--topic-red);
+  font-size: 2em;
+}
+
+.reveal .section-divider h2::after {
+  display: block;
+}
+
+.reveal .section-divider p,
+.reveal .section-divider li {
+  color: var(--ink);
+}
+
+.reveal .slide-menu-button {
+  color: var(--ink) !important;
+}
+
+.reveal .concept-card {
+  margin: 0.55em 0;
+  padding: 0.5em 0.75em;
+  border-left: 5px solid var(--line);
+  background: var(--surface);
+}
+
+.reveal .formula-card {
+  margin: 0.65em auto;
+  padding: 0.52em 0.8em;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  text-align: center;
+}
+
+.reveal .execution-step {
+  margin: -0.15em 0 0.65em;
+  font-size: 0.72em;
+  font-weight: 700;
+}
+
+.reveal .execution-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr);
+  align-items: center;
+  gap: 0.9em;
+}
+
+.reveal .ladder-card {
+  padding: 0.5em 0.75em;
+  border: 1px solid var(--line);
+  background: #fff;
+}
+
+.reveal .ladder-caption {
+  margin: 0 0 0.4em;
+  font-size: 0.62em;
+  font-weight: 700;
+  text-align: center;
+}
+
+.reveal .division-ladder {
+  width: 75%;
+  margin: 0 auto;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.9em;
+}
+
+.reveal .division-row {
+  display: grid;
+  min-height: 1.55em;
+  grid-template-columns: 1fr 3px 1fr;
+  align-items: center;
+  text-align: center;
+}
+
+.reveal .division-row > :nth-child(2) {
+  align-self: stretch;
+  background: var(--ink);
+}
+
+.reveal .division-row > :last-child {
+  font-weight: 700;
+}
+
+.reveal .execution-math {
+  min-width: 0;
+}
+
+.reveal .execution-math .formula-card {
+  margin: 0;
+  padding: 0.55em 0.35em;
+  font-size: 0.8em;
+}
+
+.reveal .execution-note {
+  margin: 0.6em 0 0;
+  font-size: 0.66em;
+  line-height: 1.35;
+  text-align: center;
+}
+
+.reveal .factor-table {
+  width: min(790px, 96%);
+  margin: 0.35em auto;
+  border-top: 2px solid var(--ink);
+  border-bottom: 2px solid var(--ink);
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.77em;
+  text-align: center;
+}
+
+.reveal .factor-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(0, 0.7fr);
+}
+
+.reveal .factor-table .cell {
+  padding: 0.31em 0.4em;
+  border-bottom: 1px solid var(--line);
+}
+
+.reveal .factor-table .header {
+  background: var(--surface);
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.reveal .factor-table .prime {
+  color: var(--ink);
+  font-weight: 800;
+}
+
+.reveal .factor-table .last {
+  border-bottom: 0;
+}
+
+.reveal .table-caption {
+  color: var(--muted);
+  font-size: 0.68em;
+  text-align: center;
+}
+
+.reveal .columns {
+  display: flex;
+  align-items: stretch;
+  gap: 0.8em;
+}
+
+.reveal .columns > div {
+  flex: 1 1 0;
+  padding: 0.45em 0.65em;
+  border: 1px solid var(--line);
+  background: var(--paper);
+}
+
+.reveal table {
+  width: 96%;
+  margin: 0.6em auto;
+  border-top: 2px solid var(--ink);
+  border-bottom: 2px solid var(--ink);
+  border-collapse: collapse;
+  font-size: 0.72em;
+}
+
+.reveal th {
+  padding: 0.5em 0.75em;
+  border-bottom: 1.5px solid var(--ink);
+  background: var(--surface);
+  color: var(--ink);
+}
+
+.reveal td {
+  padding: 0.42em 0.75em;
+  border-bottom: 1px solid var(--line);
+}
+
+.reveal code,
+.reveal pre {
+  font-family: "IBM Plex Mono", monospace;
+}
+
+.reveal code {
+  padding: 0.1em 0.32em;
+  background: var(--surface);
+  color: var(--ink);
+}
+
+.reveal .has-dark-background h2,
+.reveal .has-dark-background h3,
+.reveal .has-dark-background strong {
+  color: var(--ink);
+}
+
+.reveal .has-dark-background h2 {
+  border-bottom: 2px solid var(--line);
+}
+
+.reveal .has-dark-background h2::after {
+  display: block;
+}
+
+.reveal > .footer {
+  position: fixed;
+  z-index: 10;
+  bottom: 1.2em !important;
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+  color: var(--ink);
+  font-size: 0.46em;
+  font-weight: 600;
+  letter-spacing: 0.025em;
+  white-space: nowrap;
+}
+
+.reveal .slide-number {
+  background: transparent;
+  color: var(--ink);
+  font-family: "DM Sans", sans-serif;
+  font-size: 0.52em;
+  font-weight: 700;
+}
+
+.reveal .progress {
+  height: 4px;
+  background: #ddd;
+  color: var(--ink);
+}
+
+@media (max-width: 700px) {
+  .reveal { font-size: 24px; }
+  .reveal .title-slide { padding: 1.2em; }
+  .reveal .columns { flex-direction: column; }
+  .reveal .execution-layout { grid-template-columns: 1fr; gap: 0.45em; }
+  .reveal .division-ladder { width: 55%; }
+  .reveal .execution-math .formula-card { font-size: 0.72em; }
+  .reveal .factor-table { font-size: 0.67em; }
+}

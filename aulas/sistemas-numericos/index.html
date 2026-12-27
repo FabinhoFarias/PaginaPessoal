@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0f2440">
+    <meta name="description" content="Aula introdutória sobre sistemas numéricos, bases, valor posicional e classes numéricas.">
+    <title>Sistemas Numéricos — Fábio Filho</title>
+    <link rel="shortcut icon" href="../../img/logo.ico" type="image/x-icon">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/theme/white.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js-menu@2.1.0/menu.css">
+    <link rel="stylesheet" href="../templates/azul.css">
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [["\\(", "\\)"]],
+                displayMath: [["\\[", "\\]"]],
+            },
+        };
+    </script>
+    <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+</head>
+<body>
+    <div class="reveal">
+        <div class="slides">
+            <section id="title-slide" class="title-slide" data-background-color="#0f2440" data-menu-title="Sistemas Numéricos">
+                <h1 class="title">Sistemas Numéricos</h1>
+                <p class="subtitle">Uma introdução às bases e ao valor posicional</p>
+                <div class="title-authors">
+                    <div>
+                        <p class="title-author-name">Fábio Filho · Professor</p>
+                        <p class="title-author-institute">Matemática Essencial · Aula introdutória</p>
+                    </div>
+                </div>
+            </section>
+
+            <section data-menu-title="Roteiro da aula">
+                <h2>Roteiro da aula</h2>
+                <p>Ao final, você vai conseguir:</p>
+                <ul>
+                    <li class="fragment">Diferenciar número, numeral e algarismo.</li>
+                    <li class="fragment">Reconhecer as bases decimal, binária e hexadecimal.</li>
+                    <li class="fragment">Decompor números usando o valor posicional.</li>
+                    <li class="fragment">Ler números decimais em ordens e classes.</li>
+                </ul>
+                <aside class="notes">Apresente os objetivos e explique que cada conceito será acompanhado de um exemplo.</aside>
+            </section>
+
+            <section class="section-divider" data-background-color="#1c3f6e" data-menu-title="Uma quantidade, muitas escritas">
+                <h2>Uma quantidade, muitas escritas</h2>
+                <p style="font-size: 1.6em; margin-top: 2em">A escrita muda.<br>A quantidade permanece.</p>
+                <p style="margin-top: 1.5em">É isso que diferentes sistemas numéricos nos permitem fazer.</p>
+            </section>
+
+            <section data-menu-title="Número e numeral">
+                <h2>Número e numeral</h2>
+                <p>Um <strong>número</strong> é uma quantidade abstrata. Um <strong>numeral</strong> é uma forma de representar essa quantidade.</p>
+                <div class="columns">
+                    <div class="column">
+                        <h3>Número</h3>
+                        <p>A quantidade que queremos expressar: <strong>dez</strong>.</p>
+                    </div>
+                    <div class="column">
+                        <h3>Numerais</h3>
+                        <p><code>10</code> &nbsp; <code>dez</code> &nbsp; <code>X</code> &nbsp; <code>1010₂</code></p>
+                        <p>Cada escrita representa a mesma quantidade.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section data-menu-title="O que é uma base?">
+                <h2>O que é uma base?</h2>
+                <p>A base define os algarismos disponíveis e o peso de cada posição.</p>
+                <table>
+                    <thead><tr><th>Sistema</th><th>Base</th><th>Algarismos</th></tr></thead>
+                    <tbody>
+                        <tr><td>Binário</td><td>2</td><td>0 e 1</td></tr>
+                        <tr><td>Decimal</td><td>10</td><td>0 a 9</td></tr>
+                        <tr><td>Hexadecimal</td><td>16</td><td>0 a 9 e A a F</td></tr>
+                    </tbody>
+                </table>
+                <p>Em uma base \(B\), os algarismos válidos vão de \(0\) a \(B-1\).</p>
+            </section>
+
+            <section data-menu-title="A base muda a escrita">
+                <h2>A base muda a escrita</h2>
+                <p>O valor decimal dez pode ser escrito de formas diferentes:</p>
+                <ul>
+                    <li class="fragment">\(1010_2\), no sistema binário;</li>
+                    <li class="fragment">\(10_{10}\), no sistema decimal;</li>
+                    <li class="fragment">\(A_{16}\), no sistema hexadecimal.</li>
+                </ul>
+                <p>O subscrito informa a base: \(10_{16}=16_{10}\), enquanto \(10_2=2_{10}\).</p>
+            </section>
+
+            <section data-menu-title="Notações válidas e inválidas">
+                <h2>Notações válidas e inválidas</h2>
+                <ul>
+                    <li class="fragment">\(1_2\) é válido: o algarismo 1 existe na base 2.</li>
+                    <li class="fragment">\(3_2\) é inválido: a base 2 só permite 0 e 1.</li>
+                    <li class="fragment">\(7_5\) é inválido: o maior algarismo da base 5 é 4.</li>
+                    <li class="fragment">\(10_1\) não representa um sistema posicional válido.</li>
+                </ul>
+            </section>
+
+            <section data-menu-title="Valor posicional">
+                <h2>Valor posicional</h2>
+                <p>Cada posição tem o peso de uma potência da base. No sistema decimal:</p>
+                <p>\[
+                    472_{10}
+                    = 4 \times 10^2 + 7 \times 10^1 + 2 \times 10^0
+                    = 400 + 70 + 2
+                \]</p>
+                <p>O algarismo mais à direita é o menos significativo (LSD); o mais à esquerda é o mais significativo (MSD).</p>
+            </section>
+
+            <section data-menu-title="Convertendo 1011 na base 2">
+                <h2>Convertendo \(1011_2\)</h2>
+                <p>Multiplique cada algarismo pela potência de 2 correspondente à sua posição:</p>
+                <ul>
+                    <li class="fragment">\(1 \times 2^3 = 8\)</li>
+                    <li class="fragment">\(0 \times 2^2 = 0\)</li>
+                    <li class="fragment">\(1 \times 2^1 = 2\)</li>
+                    <li class="fragment">\(1 \times 2^0 = 1\)</li>
+                </ul>
+                <p>\[1011_2 = 8 + 0 + 2 + 1 = 11_{10}\]</p>
+            </section>
+
+            <section data-menu-title="Ordens do sistema decimal">
+                <h2>Ordens do sistema decimal</h2>
+                <p>No número \(2.846\), cada posição vale dez vezes a posição à direita:</p>
+                <table>
+                    <thead><tr><th>Milhar</th><th>Centena</th><th>Dezena</th><th>Unidade</th></tr></thead>
+                    <tbody><tr><td>2</td><td>8</td><td>4</td><td>6</td></tr><tr><td>\(10^3\)</td><td>\(10^2\)</td><td>\(10^1\)</td><td>\(10^0\)</td></tr></tbody>
+                </table>
+                <p>\[2.846 = 2 \times 1.000 + 8 \times 100 + 4 \times 10 + 6\]</p>
+            </section>
+
+            <section data-menu-title="Classes numéricas">
+                <h2>Classes numéricas</h2>
+                <p>As ordens são agrupadas de três em três, da direita para a esquerda:</p>
+                <table>
+                    <thead><tr><th>Milhões</th><th>Milhares</th><th>Unidades simples</th></tr></thead>
+                    <tbody><tr><td>4</td><td>597</td><td>832</td></tr></tbody>
+                </table>
+                <p>\[4.597.832 = 4\text{ milhões} + 597\text{ mil} + 832\]</p>
+                <p>Cada classe reúne unidade, dezena e centena.</p>
+            </section>
+
+            <section data-menu-title="Pratique">
+                <h2>Pratique</h2>
+                <ol>
+                    <li class="fragment">Quais algarismos a base 5 permite? Qual é o maior?</li>
+                    <li class="fragment">Decomponha \(523_{10}\) usando potências de 10.</li>
+                    <li class="fragment">Converta \(1101_2\) para decimal.</li>
+                    <li class="fragment">Quais classes aparecem em \(7.403.921\)?</li>
+                </ol>
+                <aside class="notes">Dê alguns minutos para a turma responder antes de avançar para o gabarito.</aside>
+            </section>
+
+            <section data-menu-title="Gabarito">
+                <h2>Gabarito</h2>
+                <ol>
+                    <li class="fragment">\(0, 1, 2, 3, 4\); o maior algarismo é 4.</li>
+                    <li class="fragment">\(523 = 5 \times 10^2 + 2 \times 10^1 + 3 \times 10^0\).</li>
+                    <li class="fragment">\(1101_2 = 8 + 4 + 0 + 1 = 13_{10}\).</li>
+                    <li class="fragment">Milhões, milhares e unidades simples.</li>
+                </ol>
+            </section>
+
+            <section class="section-divider" data-background-color="#0f2440" data-menu-title="Para levar da aula">
+                <h2>Para levar da aula</h2>
+                <p>Uma quantidade pode ter várias representações.</p>
+                <ul>
+                    <li class="fragment">A <strong>base</strong> define os algarismos que podemos usar.</li>
+                    <li class="fragment">A <strong>posição</strong> determina o peso de cada algarismo.</li>
+                    <li class="fragment">As <strong>classes</strong> organizam as ordens de três em três.</li>
+                </ul>
+                <p><a href="../../index.html">Voltar ao portfólio</a></p>
+            </section>
+        </div>
+        <div class="footer">Matemática Essencial · Sistemas Numéricos</div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/reveal.js-menu@2.1.0/menu.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/notes/notes.js"></script>
+    <script>
+        Reveal.initialize({
+            controls: true,
+            progress: true,
+            slideNumber: "c/t",
+            hash: true,
+            center: false,
+            transition: "fade",
+            width: 1280,
+            height: 720,
+            menu: {
+                side: "left",
+                numbers: true,
+            },
+            plugins: [RevealMenu, RevealNotes],
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#ffffff">
+    <meta name="description" content="Aula sobre fatoração, algoritmo recursivo, MMC e MDC, com exemplos animados em Reveal.js.">
+    <title>Fatoração, MMC e MDC — Fábio Filho</title>
+    <link rel="shortcut icon" href="../../img/logo.ico" type="image/x-icon">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/theme/white.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js-menu@2.1.0/menu.css">
+    <link rel="stylesheet" href="../templates/vermelho.css">
+</head>
+<body>
+    <div class="reveal">
+        <div class="slides">
+            <section class="title-slide" data-background-color="#ffffff" data-menu-title="Fatoração, MMC e MDC">
+                <p class="title-kicker">Matemática essencial · Aula 07</p>
+                <h1>Fatoração,<br>MMC e MDC</h1>
+                <div class="title-rule" aria-hidden="true"></div>
+                <p class="subtitle">Algoritmos, números primos e decomposição passo a passo</p>
+                <p class="title-meta">Fábio Filho · Professor</p>
+            </section>
+
+            <section data-menu-title="Objetivos">
+                <h2>Ao final da aula</h2>
+                <p>Você vai conseguir:</p>
+                <ul>
+                    <li class="fragment">Decompor um número em fatores primos.</li>
+                    <li class="fragment">Explicar o caso base e o caso recursivo.</li>
+                    <li class="fragment">Calcular o MMC e o MDC por fatoração simultânea.</li>
+                    <li class="fragment">Reconhecer quando usar o maior ou o menor expoente.</li>
+                </ul>
+            </section>
+
+            <section class="section-divider" data-background-color="#ffffff" data-menu-title="A ideia central">
+                <h2>Quebrar para entender</h2>
+                <p class="fragment">Todo número composto pode ser escrito como produto de números primos.</p>
+                <p class="fragment">Essa decomposição é a ferramenta para calcular MMC e MDC.</p>
+            </section>
+
+            <section data-menu-title="Fatoração">
+                <h2>Fatorar é decompor</h2>
+                <p>Fatoração numérica é escrever um número como produto de fatores menores.</p>
+                <div class="formula-card">
+                    \[
+                    60 = 2 \cdot 2 \cdot 3 \cdot 5 = 2^2 \cdot 3 \cdot 5
+                    \]
+                </div>
+                <p class="fragment">Os fatores finais são <strong>primos</strong>: só têm como divisores positivos \(1\) e eles mesmos.</p>
+                <p class="fragment">A cada divisão, escolhemos o menor primo que divide o quociente.</p>
+            </section>
+
+            <section data-menu-title="Regra recursiva">
+                <h2>O algoritmo recursivo</h2>
+                <p>Seja \(p(n)\) o menor primo que divide \(n\). Defina:</p>
+                <div class="formula-card">
+                    \[
+                    F(n)=
+                    \begin{cases}
+                    1, & n=1 \quad \text{(caso base)}\\
+                    p(n)\cdot F\!\left(\dfrac{n}{p(n)}\right), & n>1 \quad \text{(caso recursivo)}
+                    \end{cases}
+                    \]
+                </div>
+                <p class="fragment">A chamada recursiva reduz o número; o processo para quando chega a \(1\).</p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-id="fatoracao-60" data-menu-title="Execução · p(60)">
+                <h2>Executando \(F(60)\)</h2>
+                <p class="execution-step" data-id="step">Etapa 1 · encontrar \(p(60)\)</p>
+                <div class="execution-layout">
+                    <div class="ladder-card" data-id="ladder">
+                        <p class="ladder-caption">Divisões sucessivas</p>
+                        <div class="division-ladder">
+                            <div class="division-row"><span>60</span><span aria-hidden="true"></span><span>2</span></div>
+                            <div class="division-row"><span>30</span><span aria-hidden="true"></span><span></span></div>
+                        </div>
+                    </div>
+                    <div class="execution-math" data-id="math">
+                        <p class="execution-note">\(2\) é o menor número primo e divide \(60\).</p>
+                        <div class="formula-card">\[
+                            \begin{aligned}
+                            p(60)&=2 & \frac{60}{2}&=30\\
+                            F(60)&=p(60)\cdot F\left(\frac{60}{p(60)}\right)\\
+                                &=2\cdot F(30)
+                            \end{aligned}
+                        \]</div>
+                    </div>
+                </div>
+            </section>
+            <section data-auto-animate data-auto-animate-id="fatoracao-60" data-menu-title="Execução · p(30)">
+                <h2>Executando \(F(60)\)</h2>
+                <p class="execution-step" data-id="step">Etapa 2 · encontrar \(p(30)\)</p>
+                <div class="execution-layout">
+                    <div class="ladder-card" data-id="ladder">
+                        <p class="ladder-caption">Divisões sucessivas</p>
+                        <div class="division-ladder">
+                            <div class="division-row"><span>60</span><span aria-hidden="true"></span><span>2</span></div>
+                            <div class="division-row"><span>30</span><span aria-hidden="true"></span><span>2</span></div>
+                            <div class="division-row"><span>15</span><span aria-hidden="true"></span><span></span></div>
+                        </div>
+                    </div>
+                    <div class="execution-math" data-id="math">
+                        <p class="execution-note">\(2\) também é o menor primo que divide \(30\).</p>
+                        <div class="formula-card">\[
+                            \begin{aligned}
+                            p(30)&=2 & \frac{30}{2}&=15\\
+                            F(60)&=2\cdot F(30)\\
+                                &=2\cdot\left(2\cdot F(15)\right)
+                            \end{aligned}
+                        \]</div>
+                    </div>
+                </div>
+            </section>
+            <section data-auto-animate data-auto-animate-id="fatoracao-60" data-menu-title="Execução · p(15)">
+                <h2>Executando \(F(60)\)</h2>
+                <p class="execution-step" data-id="step">Etapa 3 · encontrar \(p(15)\)</p>
+                <div class="execution-layout">
+                    <div class="ladder-card" data-id="ladder">
+                        <p class="ladder-caption">Divisões sucessivas</p>
+                        <div class="division-ladder">
+                            <div class="division-row"><span>60</span><span aria-hidden="true"></span><span>2</span></div>
+                            <div class="division-row"><span>30</span><span aria-hidden="true"></span><span>2</span></div>
+                            <div class="division-row"><span>15</span><span aria-hidden="true"></span><span>3</span></div>
+                            <div class="division-row"><span>5</span><span aria-hidden="true"></span><span></span></div>
+                        </div>
+                    </div>
+                    <div class="execution-math" data-id="math">
+                        <p class="execution-note">\(15\) é ímpar; já \(1+5=6\), divisível por \(3\). Logo, \(15\div3=5\).</p>
+                        <div class="formula-card">\[
+                            \begin{aligned}
+                            p(15)&=3\\
+                            F(60)&=2^2\cdot F(15)\\
+                                &=2^2\cdot\left(3\cdot F(5)\right)
+                            \end{aligned}
+                        \]</div>
+                    </div>
+                </div>
+            </section>
+            <section data-auto-animate data-auto-animate-id="fatoracao-60" data-menu-title="Execução · p(5)">
+                <h2>Executando \(F(60)\)</h2>
+                <p class="execution-step" data-id="step">Etapa 4 · encontrar \(p(5)\)</p>
+                <div class="execution-layout">
+                    <div class="ladder-card" data-id="ladder">
+                        <p class="ladder-caption">Divisões sucessivas</p>
+                        <div class="division-ladder">
+                            <div class="division-row"><span>60</span><span aria-hidden="true"></span><span>2</span></div>
+                            <div class="division-row"><span>30</span><span aria-hidden="true"></span><span>2</span></div>
+                            <div class="division-row"><span>15</span><span aria-hidden="true"></span><span>3</span></div>
+                            <div class="division-row"><span>5</span><span aria-hidden="true"></span><span>5</span></div>
+                            <div class="division-row"><span>1</span><span aria-hidden="true"></span><span></span></div>
+                        </div>
+                    </div>
+                    <div class="execution-math" data-id="math">
+                        <p class="execution-note">\(5\) é primo. Dividindo \(5\) por ele mesmo, chegamos a \(1\).</p>
+                        <div class="formula-card">\[
+                            \begin{aligned}
+                            p(5)&=5 & \frac{5}{5}&=1\\
+                            F(60)&=2^2\cdot3\cdot F(5)\\
+                                &=2^2\cdot3\cdot\left(5\cdot F(1)\right)
+                            \end{aligned}
+                        \]</div>
+                    </div>
+                </div>
+            </section>
+            <section data-menu-title="Caso base e resultado">
+                <h2>O caso base encerra a execução</h2>
+                <div class="execution-layout">
+                    <div class="ladder-card">
+                        <p class="ladder-caption">Fatoração completa</p>
+                        <div class="division-ladder">
+                            <div class="division-row"><span>60</span><span aria-hidden="true"></span><span>2</span></div>
+                            <div class="division-row"><span>30</span><span aria-hidden="true"></span><span>2</span></div>
+                            <div class="division-row"><span>15</span><span aria-hidden="true"></span><span>3</span></div>
+                            <div class="division-row"><span>5</span><span aria-hidden="true"></span><span>5</span></div>
+                            <div class="division-row"><span>1</span><span aria-hidden="true"></span><span></span></div>
+                        </div>
+                    </div>
+                    <div class="execution-math">
+                        <p class="execution-note">Quando o quociente chega a \(1\), a recursão para.</p>
+                        <div class="formula-card">\[
+                            \begin{aligned}
+                            F(1)&=1\\
+                            F(60)&=2^2\cdot3\cdot5\cdot F(1)\\
+                                &=2^2\cdot3\cdot5\cdot1=60
+                            \end{aligned}
+                        \]</div>
+                    </div>
+                </div>
+            </section>
+            <section data-menu-title="MMC">
+                <h2>MMC: mínimo múltiplo comum</h2>
+                <p>É o menor inteiro positivo que é múltiplo de todos os números dados.</p>
+                <div class="concept-card">
+                    \[
+                    \operatorname{MMC}(n_1,n_2,\ldots,n_k)
+                    = \text{o menor múltiplo comum positivo}
+                    \]
+                </div>
+                <p class="fragment">Na fatoração simultânea, dividimos pelos primos necessários até todos os quocientes chegarem a \(1\).</p>
+            </section>
+
+            <section data-menu-title="Execução do MMC">
+                <h2>MMC\((60,70,80)\): execução</h2>
+                <p class="table-caption">Divida os valores divisíveis; os demais permanecem iguais.</p>
+                <div class="factor-table" role="table" aria-label="Fatoração simultânea para o MMC de 60, 70 e 80">
+                    <div class="factor-row" role="row">
+                        <div class="cell header" role="columnheader">60</div><div class="cell header" role="columnheader">70</div><div class="cell header" role="columnheader">80</div><div class="cell header prime" role="columnheader">primo</div>
+                    </div>
+                    <div class="factor-row fragment" role="row"><div class="cell" role="cell">30</div><div class="cell" role="cell">35</div><div class="cell" role="cell">40</div><div class="cell prime" role="cell">2</div></div>
+                    <div class="factor-row fragment" role="row"><div class="cell" role="cell">15</div><div class="cell" role="cell">35</div><div class="cell" role="cell">20</div><div class="cell prime" role="cell">2</div></div>
+                    <div class="factor-row fragment" role="row"><div class="cell" role="cell">15</div><div class="cell" role="cell">35</div><div class="cell" role="cell">10</div><div class="cell prime" role="cell">2</div></div>
+                    <div class="factor-row fragment" role="row"><div class="cell" role="cell">15</div><div class="cell" role="cell">35</div><div class="cell" role="cell">5</div><div class="cell prime" role="cell">2</div></div>
+                    <div class="factor-row fragment" role="row"><div class="cell" role="cell">5</div><div class="cell" role="cell">35</div><div class="cell" role="cell">5</div><div class="cell prime" role="cell">3</div></div>
+                    <div class="factor-row fragment" role="row"><div class="cell" role="cell">1</div><div class="cell" role="cell">7</div><div class="cell" role="cell">1</div><div class="cell prime" role="cell">5</div></div>
+                    <div class="factor-row fragment" role="row"><div class="cell last" role="cell">1</div><div class="cell last" role="cell">1</div><div class="cell last" role="cell">1</div><div class="cell prime last" role="cell">7</div></div>
+                </div>
+                <p class="fragment formula-card">\[
+                    \operatorname{MMC}(60,70,80)=2^4\cdot3\cdot5\cdot7=1680
+                \]</p>
+            </section>
+
+            <section data-menu-title="MDC">
+                <h2>MDC: máximo divisor comum</h2>
+                <p>É o maior inteiro positivo que divide todos os números sem deixar resto.</p>
+                <div class="concept-card">
+                    \[
+                    \operatorname{MDC}(n_1,n_2,\ldots,n_k)
+                    = \text{o maior divisor comum positivo}
+                    \]
+                </div>
+                <p class="fragment">Só multiplicamos os primos que dividem <strong>todos ao mesmo tempo</strong>.</p>
+            </section>
+
+            <section data-menu-title="Execução do MDC">
+                <h2>MDC\((60,70,80)\): execução</h2>
+                <p class="table-caption">Pare quando não houver primo que divida todos os quocientes.</p>
+                <div class="factor-table" role="table" aria-label="Fatoração comum para o MDC de 60, 70 e 80">
+                    <div class="factor-row" role="row">
+                        <div class="cell header" role="columnheader">60</div><div class="cell header" role="columnheader">70</div><div class="cell header" role="columnheader">80</div><div class="cell header prime" role="columnheader">primo comum</div>
+                    </div>
+                    <div class="factor-row fragment" role="row"><div class="cell" role="cell">30</div><div class="cell" role="cell">35</div><div class="cell" role="cell">40</div><div class="cell prime" role="cell">2</div></div>
+                    <div class="factor-row fragment" role="row"><div class="cell" role="cell">6</div><div class="cell" role="cell">7</div><div class="cell" role="cell">8</div><div class="cell prime" role="cell">5</div></div>
+                </div>
+                <p class="fragment">Agora \(6,7,8\) não têm um divisor primo comum maior que \(1\); a fatoração comum termina.</p>
+                <p class="fragment formula-card">\[
+                    \operatorname{MDC}(60,70,80)=2\cdot5=10
+                \]</p>
+            </section>
+
+            <section data-menu-title="Maior ou menor expoente">
+                <h2>Quando usar cada expoente?</h2>
+                <p>As fatorações são \(60=2^2\cdot3\cdot5\), \(70=2\cdot5\cdot7\) e \(80=2^4\cdot5\).</p>
+                <div class="columns">
+                    <div>
+                        <h3>MMC · maior expoente</h3>
+                        <p>Inclua todos os primos, usando o maior expoente:</p>
+                        <p>\(2^4\cdot3^1\cdot5^1\cdot7^1=1680\)</p>
+                    </div>
+                    <div>
+                        <h3>MDC · menor expoente comum</h3>
+                        <p>Use apenas os primos presentes em todos, com o menor expoente:</p>
+                        <p>\(2^1\cdot5^1=10\)</p>
+                    </div>
+                </div>
+            </section>
+
+            <section data-menu-title="Pratique">
+                <h2>Agora é sua vez</h2>
+                <ol>
+                    <li>Calcule \(\operatorname{MMC}(12,18)\).</li>
+                    <li>Calcule \(\operatorname{MDC}(24,36)\).</li>
+                </ol>
+                <p class="fragment">Dica: escreva cada número como produto de fatores primos.</p>
+                <aside class="notes">Dê um tempo para a turma resolver antes de revelar o gabarito.</aside>
+            </section>
+
+            <section data-menu-title="Gabarito">
+                <h2>Gabarito</h2>
+                <ul>
+                    <li class="fragment">\(12=2^2\cdot3\) e \(18=2\cdot3^2\), então \(\operatorname{MMC}=2^2\cdot3^2=\mathbf{36}\).</li>
+                    <li class="fragment">\(24=2^3\cdot3\) e \(36=2^2\cdot3^2\), então \(\operatorname{MDC}=2^2\cdot3=\mathbf{12}\).</li>
+                </ul>
+            </section>
+
+            <section class="section-divider" data-background-color="#ffffff" data-menu-title="Resumo">
+                <h2>Para levar da aula</h2>
+                <ul>
+                    <li class="fragment">A fatoração termina quando o quociente chega a \(1\).</li>
+                    <li class="fragment">No MMC, reunimos todos os primos necessários.</li>
+                    <li class="fragment">No MDC, usamos apenas os primos comuns a todos.</li>
+                </ul>
+                <p class="fragment"><a href="../index.html">Voltar ao catálogo de aulas</a></p>
+            </section>
+        </div>
+        <div class="footer">Matemática Essencial · Fatoração, MMC e MDC</div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/reveal.js-menu@2.1.0/menu.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/math/math.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/notes/notes.js"></script>
+    <script>
+        Reveal.initialize({
+            controls: true,
+            progress: true,
+            slideNumber: "c/t",
+            hash: true,
+            center: false,
+            transition: "fade",
+            autoAnimateDuration: 0.65,
+            width: 1280,
+            height: 720,
+            menu: { side: "left", numbers: true },
+            mathjax3: {
+                mathjax: "https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js",
+                tex: {
+                    inlineMath: [["\\(", "\\)"]],
+                    displayMath: [["\\[", "\\]"]],
+                },
+            },
+            plugins: [RevealMenu, RevealMath.MathJax3, RevealNotes],
+        });
+    </script>
+</body>
+</html>

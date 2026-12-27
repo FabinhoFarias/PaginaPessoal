@@ -1,0 +1,191 @@
+---
+title: "Sistemas Numéricos"
+subtitle: "Uma introdução às bases e ao valor posicional"
+author: "Fábio Filho · Professor"
+institute: "Matemática Essencial · Aula introdutória"
+lang: pt-BR
+format:
+  revealjs:
+    theme: white
+    title-slide-attributes:
+      data-background-color: "#0f2440"
+    slide-number: true
+    progress: true
+    menu:
+      side: left
+      numbers: true
+    preview-links: auto
+    embed-resources: true
+    width: 1280
+    height: 720
+    footer: "Matemática Essencial · Sistemas Numéricos"
+    css: ../templates/azul.css
+    transition: fade
+    center: false
+---
+
+## Roteiro da aula
+
+Ao final, você vai conseguir:
+
+::: incremental
+- Diferenciar número, numeral e algarismo.
+- Reconhecer as bases decimal, binária e hexadecimal.
+- Decompor números usando o valor posicional.
+- Ler números decimais em ordens e classes.
+:::
+
+::: notes
+Apresente os objetivos e explique que cada conceito será acompanhado de um exemplo.
+:::
+
+## Uma quantidade, muitas escritas {.section-divider background-color="#1c3f6e"}
+
+::: {style="font-size: 1.6em; margin-top: 2em"}
+A escrita muda.<br>A quantidade permanece.
+:::
+
+::: {style="margin-top: 1.5em"}
+É isso que diferentes sistemas numéricos nos permitem fazer.
+:::
+
+## Número e numeral
+
+Um **número** é uma quantidade abstrata. Um **numeral** é uma forma de representar essa quantidade.
+
+::: columns
+::: {.column width="50%"}
+### Número
+
+A quantidade que queremos expressar: **dez**.
+:::
+
+::: {.column width="50%"}
+### Numerais
+
+`10` &nbsp; `dez` &nbsp; `X` &nbsp; `1010₂`
+
+Cada escrita representa a mesma quantidade.
+:::
+:::
+
+## O que é uma base?
+
+A base define os algarismos disponíveis e o peso de cada posição.
+
+| Sistema | Base | Algarismos |
+|:--|--:|:--|
+| Binário | 2 | 0 e 1 |
+| Decimal | 10 | 0 a 9 |
+| Hexadecimal | 16 | 0 a 9 e A a F |
+
+Em uma base \(B\), os algarismos válidos vão de \(0\) a \(B-1\).
+
+## A base muda a escrita
+
+O valor decimal dez pode ser escrito de formas diferentes:
+
+::: incremental
+- \(1010_2\), no sistema binário;
+- \(10_{10}\), no sistema decimal;
+- \(A_{16}\), no sistema hexadecimal.
+:::
+
+O subscrito informa a base: \(10_{16}=16_{10}\), enquanto \(10_2=2_{10}\).
+
+## Notações válidas e inválidas
+
+::: incremental
+- \(1_2\) é válido: o algarismo 1 existe na base 2.
+- \(3_2\) é inválido: a base 2 só permite 0 e 1.
+- \(7_5\) é inválido: o maior algarismo da base 5 é 4.
+- \(10_1\) não representa um sistema posicional válido.
+:::
+
+## Valor posicional
+
+Cada posição tem o peso de uma potência da base. No sistema decimal:
+
+\[
+472_{10}
+= 4 \times 10^2 + 7 \times 10^1 + 2 \times 10^0
+= 400 + 70 + 2
+\]
+
+O algarismo mais à direita é o menos significativo (LSD); o mais à esquerda é o mais significativo (MSD).
+
+## Convertendo \(1011_2\)
+
+Multiplique cada algarismo pela potência de 2 correspondente à sua posição:
+
+::: incremental
+- \(1 \times 2^3 = 8\)
+- \(0 \times 2^2 = 0\)
+- \(1 \times 2^1 = 2\)
+- \(1 \times 2^0 = 1\)
+:::
+
+\[
+1011_2 = 8 + 0 + 2 + 1 = 11_{10}
+\]
+
+## Ordens do sistema decimal
+
+No número \(2.846\), cada posição vale dez vezes a posição à direita:
+
+| Milhar | Centena | Dezena | Unidade |
+|--:|--:|--:|--:|
+| 2 | 8 | 4 | 6 |
+| \(10^3\) | \(10^2\) | \(10^1\) | \(10^0\) |
+
+\[
+2.846 = 2 \times 1.000 + 8 \times 100 + 4 \times 10 + 6
+\]
+
+## Classes numéricas
+
+As ordens são agrupadas de três em três, da direita para a esquerda:
+
+| Milhões | Milhares | Unidades simples |
+|--:|--:|--:|
+| 4 | 597 | 832 |
+
+\[
+4.597.832 = 4\text{ milhões} + 597\text{ mil} + 832
+\]
+
+Cada classe reúne unidade, dezena e centena.
+
+## Pratique
+
+::: incremental
+1. Quais algarismos a base 5 permite? Qual é o maior?
+2. Decomponha \(523_{10}\) usando potências de 10.
+3. Converta \(1101_2\) para decimal.
+4. Quais classes aparecem em \(7.403.921\)?
+:::
+
+::: notes
+Dê alguns minutos para a turma responder antes de avançar para o gabarito.
+:::
+
+## Gabarito
+
+::: incremental
+1. \(0, 1, 2, 3, 4\); o maior algarismo é 4.
+2. \(523 = 5 \times 10^2 + 2 \times 10^1 + 3 \times 10^0\).
+3. \(1101_2 = 8 + 4 + 0 + 1 = 13_{10}\).
+4. Milhões, milhares e unidades simples.
+:::
+
+## Para levar da aula {.section-divider background-color="#0f2440"}
+
+Uma quantidade pode ter várias representações.
+
+::: incremental
+- A **base** define os algarismos que podemos usar.
+- A **posição** determina o peso de cada algarismo.
+- As **classes** organizam as ordens de três em três.
+:::
+
+[Voltar ao portfólio](../../index.html)
