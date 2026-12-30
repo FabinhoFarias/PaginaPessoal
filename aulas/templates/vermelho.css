@@ -142,6 +142,70 @@
   letter-spacing: 0.04em;
 }
 
+.reveal .schedule-slide {
+  padding: 0.15em 0.2em;
+}
+
+.reveal .schedule-slide > h2 {
+  margin-bottom: 0.2em;
+  font-size: 1.12em;
+}
+
+.reveal .schedule-intro {
+  margin: 0 0 0.3em;
+  font-size: 0.58em;
+}
+
+.reveal .schedule-grid {
+  display: grid !important;
+  width: 100%;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: repeat(14, auto);
+  grid-auto-flow: column;
+  gap: 0 0.85em;
+  margin: 0 !important;
+  padding: 0;
+  list-style: none !important;
+}
+
+.reveal .schedule-grid li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.3em;
+  min-width: 0;
+  margin: 0;
+  padding: 0.07em 0.18em;
+  border-bottom: 1px solid #eee;
+  font-size: 0.6em;
+  line-height: 1.2;
+}
+
+.reveal .schedule-grid li::marker {
+  content: "";
+}
+
+.reveal .schedule-grid li span {
+  font-weight: 600;
+}
+
+.reveal .schedule-grid time {
+  white-space: nowrap;
+}
+
+.reveal .schedule-exam {
+  margin: 0.25em 0 0;
+  font-size: 0.5em;
+  font-weight: 700;
+  text-align: right;
+}
+
+.reveal .schedule-legend {
+  margin: 0.15em 0 0;
+  font-size: 0.5em;
+  text-align: right;
+}
+
 .reveal .section-divider {
   display: flex !important;
   flex-direction: column;
@@ -380,6 +444,9 @@
 @media (max-width: 700px) {
   .reveal { font-size: 24px; }
   .reveal .title-slide { padding: 1.2em; }
+  .reveal .professor-slide .title-kicker { font-size: 0.44em; }
+  .reveal .schedule-grid { gap: 0 0.35em; }
+  .reveal .schedule-grid li { font-size: 0.5em; }
   .reveal .columns { flex-direction: column; }
   .reveal .execution-layout { grid-template-columns: 1fr; gap: 0.45em; }
   .reveal .division-ladder { width: 55%; }

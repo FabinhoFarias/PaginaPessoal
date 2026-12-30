@@ -1,0 +1,178 @@
+/* Tema geral da aula */
+:root {
+  --g: #660000;
+  --l: #ff0000;
+  --paper: #ffffff;
+}
+
+/* Fundo e controles */
+body {
+  background: #220000;
+  color: #000;
+}
+
+button,
+input,
+select,
+textarea {
+  border-color: #d48a8a;
+  color: #000;
+}
+
+button:hover,
+button.on {
+  background: #ff0000;
+  color: #fff;
+}
+
+/* Estrutura dos slides comuns */
+.page {
+  background: #fff;
+  color: #000;
+}
+
+.page h1,
+.page h2,
+.head b,
+.tag,
+.brand {
+  color: #ff0000;
+}
+
+.head {
+  border-bottom-color: #d9d9d9;
+}
+
+.foot i {
+  background: #e8e8e8;
+}
+
+.foot u {
+  background: #ff0000;
+}
+
+/* Slides de abertura e fundo escuro */
+.cover,
+.night {
+  background: radial-gradient(
+    ellipse at 80% 45%,
+    #7a1010,
+    #390000 58%,
+    #1a0000
+  );
+  color: #fff;
+}
+
+.cover h1,
+.night h1 {
+  color: #fff;
+}
+
+.cover .head b,
+.night .head b,
+.cover .tag,
+.night .tag {
+  color: #ff0000;
+}
+
+.hero:after {
+  background: #ff0000;
+}
+
+/* Painéis gráficos e diagramas */
+.plot {
+  background-color: #fff5f5;
+  background-image: radial-gradient(#e3b8b8 1.7px, transparent 2px);
+}
+
+.box,
+th,
+.qbtn {
+  background: #660000;
+  color: #fff;
+}
+
+.night .box,
+.lime,
+.answers .ok {
+  background: #ff0000;
+  color: #fff;
+}
+
+.rule {
+  border-left-color: #ff0000;
+}
+
+/* Slide 2 — grandezas escalares */
+.sample {
+  border-top-color: #660000;
+  background: #fff1f1;
+}
+
+/* Slides de questões e alternativas */
+.answers button {
+  background: #fff5f5;
+  border-color: #e2c4c4;
+  color: #000;
+}
+
+.answers button.on {
+  border-color: #ff0000;
+  box-shadow: inset 6px 0 #ff0000;
+  background: #ffe4e4;
+}
+
+.answers button.ok {
+  background: #ff0000;
+  color: #fff;
+}
+
+.answers button.bad {
+  background: #ffe8e8;
+  color: #000;
+}
+
+.answers .on {
+  background: #ffe4e4;
+  border-color: #ff0000;
+}
+
+strong {
+  color: #000;
+}
+
+svg text {
+  fill: #000;
+  stroke: #fff;
+}
+
+/* Slide 15 — tabela de ângulos notáveis */
+.page table {
+  font-family: "Exo", "DM Sans", sans-serif;
+  border-top-color: #660000;
+  border-bottom-color: #660000;
+}
+
+.page table th,
+.page table td {
+  color: #000;
+  border-color: #e2c4c4;
+}
+
+.page table th {
+  background: #660000;
+  color: #fff;
+}
+
+.page table th .katex,
+.page table td .katex {
+  font-size: 1em;
+}
+
+/* Navigation and time UI are intentionally excluded from this lesson. */
+#bar,
+#tools,
+#clock,
+#panel {
+  display: none !important;
+}
